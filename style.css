@@ -1,0 +1,483 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f8f0e6;
+    color: #654b3c;
+    overflow-x: hidden;
+}
+
+
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+
+    background:
+        radial-gradient(circle at top,
+        #fffaf4,
+        #f8f0e6 60%,
+        #ead8c7);
+
+    animation: fadeIn 2s ease;
+}
+
+.small-text {
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 12vw, 120px);
+    line-height: .85;
+    letter-spacing: 5px;
+    color: #775846;
+
+    animation: titleAppear 2s ease;
+}
+
+.subtitle {
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+
+button {
+    margin-top: 30px;
+    padding: 14px 28px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #c99b7a;
+    color: white;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(80, 50, 30, .2);
+}
+
+
+.memories {
+    min-height: 100vh;
+    padding: 100px 20px;
+
+    text-align: center;
+
+    background: #fffaf5;
+}
+
+.memories h2 {
+    font-size: 40px;
+    margin-bottom: 60px;
+}
+
+
+.photo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+
+    flex-wrap: wrap;
+}
+
+
+.photo {
+    width: 220px;
+    height: 280px;
+
+    background: white;
+    padding: 12px;
+
+    box-shadow: 0 15px 30px rgba(70, 50, 40, .15);
+
+    transition: .4s;
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.photo1 {
+    transform: rotate(-8deg);
+}
+
+.photo2 {
+    transform: rotate(4deg);
+    animation-delay: .5s;
+}
+
+.photo3 {
+    transform: rotate(8deg);
+    animation-delay: 1s;
+}
+
+.photo:hover {
+    transform: rotate(0deg) scale(1.08);
+    z-index: 5;
+}
+
+
+.memories p {
+    margin-top: 50px;
+    font-size: 18px;
+}
+
+
+.letter-section {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 80px 20px;
+
+    background: #ead8c7;
+}
+
+
+.letter {
+    max-width: 650px;
+    width: 100%;
+
+    padding: 55px;
+
+    background:
+        repeating-linear-gradient(
+            #fffdf8,
+            #fffdf8 31px,
+            #eadfd2 32px
+        );
+
+    box-shadow: 0 20px 50px rgba(60, 40, 30, .2);
+
+    transform: rotate(-1deg);
+
+    animation: letterAppear 1.5s ease;
+}
+
+
+.flower {
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+
+.letter h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+
+.letter p {
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 17px;
+    line-height: 2;
+
+    margin-bottom: 20px;
+}
+
+
+.ending {
+    text-align: center;
+    font-weight: bold;
+}
+
+
+.signature {
+    text-align: right;
+    font-style: italic;
+}
+
+
+
+.final {
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 50px;
+
+    background: #f8f0e6;
+}
+
+
+.cake {
+    font-size: 100px;
+
+    animation: bounce 2s infinite;
+}
+
+
+.final h2 {
+    font-size: 45px;
+    margin: 25px;
+}
+
+
+
+.popup {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(60, 40, 30, .55);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 100;
+}
+
+
+.popup.show {
+    display: flex;
+}
+
+
+.popup-box {
+    position: relative;
+
+    width: 90%;
+    max-width: 450px;
+
+    padding: 50px 35px;
+
+    background: #fffaf5;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    animation: popup .5s ease;
+}
+
+
+.popup-box h2 {
+    font-size: 35px;
+    margin: 15px;
+}
+
+
+.big-gift {
+    font-size: 80px;
+}
+
+
+.close {
+    position: absolute;
+
+    right: 20px;
+    top: 10px;
+
+    font-size: 35px;
+
+    cursor: pointer;
+}
+
+
+.petals span {
+    position: fixed;
+
+    top: -50px;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    z-index: 10;
+
+    animation: fall 8s linear infinite;
+}
+
+
+.petals span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.petals span:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+.petals span:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.petals span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1s;
+}
+
+.petals span:nth-child(5) {
+    left: 85%;
+    animation-delay: 3s;
+}
+
+.petals span:nth-child(6) {
+    left: 95%;
+    animation-delay: 5s;
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes titleAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+
+@keyframes letterAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(80px) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-1deg);
+    }
+
+}
+
+
+@keyframes bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+}
+
+
+@keyframes fall {
+
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+
+@keyframes popup {
+
+    from {
+        transform: scale(.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    .memories h2 {
+        font-size: 30px;
+    }
+
+    .letter {
+        padding: 30px;
+    }
+
+    .final h2 {
+        font-size: 32px;
+    }
+
+}
